@@ -68,6 +68,17 @@ app.get('/health', (req, res) => {
     });
 });
 
+// API type check endpoint
+app.get('/type', (req, res) => {
+    res.json({ 
+        type: 'Task API', 
+        message: 'This API tracks and documents users tasks.',
+        environment: process.env.NODE_ENV,
+        timestamp: new Date().toISOString()
+    });
+});
+
+
 // Root endpoint
 app.get('/', (req, res) => {
     res.json({
